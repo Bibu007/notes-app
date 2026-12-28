@@ -2,8 +2,14 @@ import { notFound } from "next/navigation";
 import { getNoteById } from "../../services/notes";
 import { toggleNoteImportance } from "../../actions/notes";
 
-const NotePage = async ({ params }: { params: Promise<{ id: string }> }) => {
+import { Suspense } from "react";
+
+const NoteContent = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params;
+
+  // Fetch the note here
+  // ...
+
   const note = getNoteById(Number(id));
 
   if (!note) {
@@ -24,4 +30,14 @@ const NotePage = async ({ params }: { params: Promise<{ id: string }> }) => {
   );
 };
 
-export default NotePage;
+export default function NotePage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense fallback={<p>Loading note...</p>}>
+      <NoteContent params={params} />
+    </Suspense>
+  );
+}

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Suspense } from "react";
 import { getNotes } from "../services/notes";
+import { Suspense } from "react";
 
 const NotesList = async ({
   searchParams,
@@ -9,23 +9,18 @@ const NotesList = async ({
 }) => {
   const { important } = await searchParams;
   const showImportant = important === "true";
-
   const allNotes = getNotes();
-
   const notes = showImportant
     ? allNotes.filter((note) => note.important)
     : allNotes;
 
   return (
     <div>
-      <h2>Notes</h2>
-
       <div>
         <Link href={showImportant ? "/notes" : "/notes?important=true"}>
           {showImportant ? "show all" : "show important only"}
         </Link>
       </div>
-
       <ul>
         {notes.map((note) => (
           <li key={note.id}>
